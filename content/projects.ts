@@ -411,26 +411,6 @@ export const projects: Project[] = [
     publish: true,
   },
   {
-    slug: 'visionqa',
-    name: 'VisionQA',
-    summary:
-      'A web app for writing browser tests as plain-English steps; a local agent turns each step into a Playwright action and runs it in Chromium.',
-    role: 'Sole engineer',
-    period: '2026',
-    built: [
-      'Test-management web app in Next.js, with Prisma and PostgreSQL',
-      'A Node agent that picks up queued runs and executes them with Playwright',
-      'About 160 sentence patterns mapped to Playwright actions, plus REST steps and if/else and loop blocks',
-    ],
-    verified: [],
-    verificationGap:
-      'Checked by hand on a practice site, with a handful of unit tests so far. Finding elements by vision, as the name suggests, isn’t built yet.',
-    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Node.js', 'Playwright'],
-    links: [],
-    tier: 'more',
-    publish: true,
-  },
-  {
     slug: 'local-test-platform',
     name: 'Fully local test automation platform',
     summary:

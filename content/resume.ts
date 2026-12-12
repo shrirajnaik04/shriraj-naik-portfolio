@@ -139,13 +139,6 @@ export const resume: Resume = {
             'Tested with Vitest, Playwright with axe, and Android instrumentation tests across Android 7–16 emulators, with enforced bundle budgets and a pre-commit verification gate; trials in real print shops are next.',
           ],
         },
-        {
-          name: 'VisionQA: Plain-English Test Authoring',
-          meta: ['2026'],
-          bullets: [
-            'Web app for writing browser tests as plain-English steps; a Node agent maps each step to a Playwright action through about 160 sentence patterns, with REST steps and if/else and loop blocks (Next.js, Prisma, PostgreSQL).',
-          ],
-        },
       ],
     },
     {
