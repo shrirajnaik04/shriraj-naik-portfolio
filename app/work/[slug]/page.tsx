@@ -30,10 +30,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const { slug } = await params
   const project = getProject(slug)
   if (!project?.caseStudy) notFound()
-  const other = getCaseStudySlugs()
-    .filter((s) => s !== slug)
-    .map((s) => getProject(s))
-    .find(Boolean)
+  const slugs = getCaseStudySlugs()
+  // The next case study, wrapping round, so every one is linked from another.
+  const other = slugs.length > 1 ? getProject(slugs[(slugs.indexOf(slug) + 1) % slugs.length]) : undefined
   return (
     <>
       <CaseStudy project={{ ...project, caseStudy: project.caseStudy }} other={other} />
