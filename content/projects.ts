@@ -97,8 +97,8 @@ export const projects: Project[] = [
     period: '2026 – Present',
     context: 'Client project, anonymized',
     problem:
-      'My first version searched listings by meaning and let a model write the answer. It ignored budgets, guest counts and amenities: in recorded searches, it showed a stay that broke a stated requirement in 83.6 % of search turns.',
-    note: 'The second version (RAG v2) has been open to every visitor on the platform’s website since November 2026.',
+      'My first version was classic RAG: vector search over the listings, with a model writing the answer. It ignored budgets, guest counts and amenities: in recorded searches, it showed a stay that broke a stated requirement in 83.6 % of search turns.',
+    note: 'RAG v2 gives the model one job, turning natural language into filters. Structured search replaces vector retrieval, and grounded, templated replies replace generated text. It has been open to every visitor on the platform’s website since November 2026.',
     built: [
       'A rebuild in which AI does one job: Claude Haiku reads a typed message into a draft of filters that the guest edits or applies; buttons and short, plain searches never call a model',
       'Stays from the site’s own search, read page by page until every result is in; a checklist in code marks each requirement on each stay yes, no, not known or can’t be checked, and only all-yes stays are matches',
@@ -138,7 +138,7 @@ export const projects: Project[] = [
     caseStudy: {
       context: [
         'A travel booking platform in India carries a chat widget I built and run: an AI tab that helps guests find a stay, and a support tab where they talk to the team. Guests write in English, Hindi or Hinglish, often in one sentence, and change one detail at a time as they go.',
-        'My first version found listings by meaning with vector search and let a model write the answer. It sounded right and was often wrong: it ignored budgets, guest counts and amenities, and called stays open when nothing had been checked. Measured against recorded searches, it showed a stay that broke a stated requirement in 83.6 % of search turns. The second version, RAG v2, was rebuilt around one rule: AI may read, but only code decides and only listing data is quoted.',
+        'My first version was classic RAG: it found listings by meaning with vector search and let a model write the answer. It sounded right and was often wrong: it ignored budgets, guest counts and amenities, and called stays open when nothing had been checked. Measured against recorded searches, it showed a stay that broke a stated requirement in 83.6 % of search turns. The second version, RAG v2, was rebuilt around one rule: AI may read, but only code decides and only listing data is quoted.',
       ],
       constraints: [
         'A wrong match costs a guest’s trust and can cost a booking, so a stay is a match only when every stated requirement has been checked against its listing.',
