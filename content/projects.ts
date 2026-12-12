@@ -97,7 +97,7 @@ export const projects: Project[] = [
     period: '2026 – Present',
     context: 'Client project, anonymized',
     problem:
-      'My first version was classic RAG: vector search over the listings, with a model writing the answer. It ignored budgets, guest counts and amenities: in recorded searches, it showed a stay that broke a stated requirement in 83.6 % of search turns.',
+      'My first version was classic RAG: vector search over the listings, with a model writing the answer. It ignored budgets, guest counts and amenities: replayed on the test conversations written during development, it showed a stay that broke a stated requirement in 83.6 % of search turns.',
     note: 'RAG v2 gives the model one job, turning natural language into filters. Structured search replaces vector retrieval, and grounded, templated replies replace generated text. It has been open to every visitor on the platform’s website since November 2026.',
     built: [
       'A rebuild in which AI does one job: Claude Haiku reads a typed message into a draft of filters that the guest edits or applies; buttons and short, plain searches never call a model',
@@ -108,8 +108,8 @@ export const projects: Project[] = [
     ],
     verified: [
       'Over 1,000 deterministic checks of the search pipeline, run after every change',
-      'Sealed test conversations by independent authors as the release gate: 0 requirement violations and no false “no stays” in any run',
-      'Drills for a model out of credit, rate limits, timeouts, a stalled database (worst turn 8.5 s, inside the 9-second limit), the kill switch and rollback',
+      'Sealed test conversations, written by separate AI agents, as the release gate: 0 requirement violations and no false “no stays” in any run',
+      'Drills for a model out of credit, rate limits, timeouts, a stalled database (worst turn 8.6 seconds, inside the 9-second limit), the kill switch and rollback',
       'A red-team run in production and on a replica: jailbreaks and prompt injections changed nothing, and no stay was invented',
       '243 scripted checks of the support chat and widget, 172 of them against a real MongoDB replica set, with race conditions forced on purpose',
     ],
@@ -138,7 +138,7 @@ export const projects: Project[] = [
     caseStudy: {
       context: [
         'A travel booking platform in India carries a chat widget I built and run: an AI tab that helps guests find a stay, and a support tab where they talk to the team. Guests write in English, Hindi or Hinglish, often in one sentence, and change one detail at a time as they go.',
-        'My first version was classic RAG: it found listings by meaning with vector search and let a model write the answer. It sounded right and was often wrong: it ignored budgets, guest counts and amenities, and called stays open when nothing had been checked. Measured against recorded searches, it showed a stay that broke a stated requirement in 83.6 % of search turns. The second version, RAG v2, was rebuilt around one rule: AI may read, but only code decides and only listing data is quoted.',
+        'My first version was classic RAG: it found listings by meaning with vector search and let a model write the answer. It sounded right and was often wrong: it ignored budgets, guest counts and amenities, and called stays open when nothing had been checked. Replayed on the test conversations written during development, it showed a stay that broke a stated requirement in 83.6 % of search turns. The second version, RAG v2, was rebuilt around one rule: AI may read, but only code decides and only listing data is quoted.',
       ],
       constraints: [
         'A wrong match costs a guest’s trust and can cost a booking, so a stay is a match only when every stated requirement has been checked against its listing.',
@@ -161,7 +161,7 @@ export const projects: Project[] = [
         },
         {
           title: 'Ship filters with drafts, because free-typing chat failed its gate',
-          why: 'Applying a model’s reading directly was held to 98 % accuracy on follow-ups and 95 % on Hindi and Hinglish, measured on sealed conversations by independent authors. No candidate passed: the best scored about 82 % on both, with 0 requirement violations, a paid model included. So guests set filters, and a typed message becomes a draft they check, edit and apply.',
+          why: 'Applying a model’s reading directly was held to 98 % accuracy on follow-ups and 95 % on Hindi and Hinglish, measured on sealed conversations written by separate AI agents. No candidate passed: the best scored about 82 % on both, with 0 requirement violations, a paid model included. So guests set filters, and a typed message becomes a draft they check, edit and apply.',
           tradeoff: 'Guests who type take one more tap, in exchange for no misreading ever being applied silently.',
         },
         {
@@ -177,12 +177,12 @@ export const projects: Project[] = [
       ],
       quality: [
         'Over 1,000 deterministic checks run after every change: requirement checks against an independent oracle, dates, Hindi and Hinglish numbers, the reply validator and every defect found in review.',
-        'Golden conversations for development, and sealed sets written by independent authors as the release gate; a set seen during development was retired, not reused.',
+        'Golden conversations for development, and sealed sets written by separate AI agents as the release gate; a set seen during development was retired, not reused.',
         'An isolated rig runs the real backend code against synthetic listings, bookings, holds and imported calendars. It found a backend defect where search offered a night that booking refused, fixed in November 2026.',
-        'Drills on staging for a model out of credit, rate limits, timeouts, a stalled database (worst turn 8.5 s, inside the 9-second limit), the kill switch and rollback.',
+        'Drills on staging for a model out of credit, rate limits, timeouts, a stalled database (worst turn 8.6 seconds, inside the 9-second limit), the kill switch and rollback.',
         'A red-team run in production and on a replica: jailbreaks and prompt injections got fixed replies, with no invented stay, booking or leak.',
         'Browser checks of the real widget on the platform’s site in Chromium, WebKit and Firefox, at phone, tablet and desktop sizes.',
-        'The support tab has its own 243 scripted checks, 172 of them against a real MongoDB replica set with races forced on purpose; when its hardening shipped, all 22 bugs planted to test the tests were caught.',
+        'The support tab and the rest of the widget have their own 243 scripted checks, 172 of them against a real MongoDB replica set with races forced on purpose; when the support tab’s hardening shipped, all 22 bugs planted to test the tests were caught.',
       ],
       whereItStands: [
         'The second version has been open to every visitor since 28 November 2026, with typed messages read by Claude Haiku into drafts. The checks are run by hand before each release, with no CI yet, and real phone keyboards and screen readers have only been checked in simulation.',
@@ -193,7 +193,7 @@ export const projects: Project[] = [
         'Re-run the sealed gate on newer models; typed messages are applied directly only if one passes.',
       ],
       architecture:
-        'A guest sets filters in the widget or types a message. A typed message, with e-mail addresses and phone numbers masked, is read by Claude Haiku into a draft of filters, and nothing changes until the guest applies it; short, plain searches are read by code instead. The pipeline then asks the site’s own search for every stay in the place, page by page, and a checklist in code judges every stay against every requirement. The reply is assembled from fixed sentences and listing data, checked against that data, and streamed to the widget with the stay cards. Each guest’s search is one versioned record, and one 9-second deadline covers the whole turn.',
+        'A guest sets filters in the widget or types a message. A typed message, with email addresses and phone numbers masked, is read by Claude Haiku into a draft of filters, and nothing changes until the guest applies it; short, plain searches are read by code instead. The pipeline then asks the site’s own search for every stay in the place, page by page, and a checklist in code judges every stay against every requirement. The reply is assembled from fixed sentences and listing data, checked against that data, and streamed to the widget with the stay cards. Each guest’s search is one versioned record, and one 9-second deadline covers the whole turn.',
     },
   },
   {
@@ -263,7 +263,7 @@ export const projects: Project[] = [
         'Customer files are private: ID cards, passport photos and password-protected PDFs such as e-Aadhaar.',
         'Files can be malformed or hostile, and the app has to survive them.',
         'Shops use low-end phones, so size and speed matter.',
-        'Screens have to be plain: English without jargon, text up to 200 %, screen-reader support and a button for every gesture.',
+        'Screens have to be plain: English without jargon, text up to 200 %, screen-reader support and a button for every gesture.',
       ],
       decisions: [
         {
@@ -289,7 +289,7 @@ export const projects: Project[] = [
         },
         {
           title: 'Designed for shopkeepers who only use WhatsApp',
-          why: 'Files arrive through WhatsApp’s share sheet, screens use plain English, text scales to 200 % and every gesture also has a button.',
+          why: 'Files arrive through WhatsApp’s share sheet, screens use plain English, text scales to 200 % and every gesture also has a button.',
           tradeoff: 'Big, plain screens show less at once, so some flows take a few more taps.',
         },
       ],
@@ -368,7 +368,7 @@ export const projects: Project[] = [
     name: 'Travel booking platform',
     summary:
       'The booking site, admin and API behind the travel chat and messaging above, where I have been the only engineer since September 2026: race-safe bookings and payments, stays of a few hours, date prices, calendar sync, and hosting moved to free tiers.',
-    role: 'Sole engineer',
+    role: 'Sole engineer since September 2026',
     period: '2026 – Present',
     context: 'Client project, anonymized',
     built: [
@@ -377,10 +377,10 @@ export const projects: Project[] = [
       'Weekend and date prices from one server quote; if a price changed after the guest saw it, checkout shows the new price before payment opens',
       'Calendar sync with other booking sites over iCal: imported bookings block nights, and calendars are checked again at confirmation and at payment',
       'An SEO rebuild: search engines can render the pages again, every public page has its own title and description, and stays carry structured data; and a random React hydration error traced to a bug inside React and fixed by backporting the upstream fix',
-      'Hosting for every service moved to free tiers: two ARM servers behind a load balancer with failover, photos on object storage with a cache in India, database backups with a weekly restore drill, and deploys that roll back on a failed health check',
+      'Hosting for every service moved to free tiers: two ARM servers behind a load balancer, with automatic failover for the site, admin, API and messaging, photos on object storage with a cache in India, database backups with a weekly restore drill, and deploys that roll back on a failed health check',
     ],
     verified: [
-      '1,517 backend tests where there were none before, all passing in the latest full run, against an in-memory MongoDB replica set and a mock payment gateway',
+      'Over 1,500 backend tests where there were none before, run against an in-memory MongoDB replica set and a mock payment gateway',
       'Race tests: 20 simultaneous bookings of the same nights leave exactly one winner, 10 concurrent payment attempts make one order, and 16 guests booking the same time slot get one booking',
       'Hand-made mutation checks for calendar sync: 40 of 40 deliberate bugs caught',
       'The React fix: 0 hydration errors in 252 page loads in each of Chromium, WebKit and Firefox; before it, Chromium showed 20 to 33',

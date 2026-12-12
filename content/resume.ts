@@ -116,12 +116,12 @@ export const resume: Resume = {
           ],
         },
         {
-          name: 'Travel Booking Platform: AI Search Assistant, Messaging, Bookings & Hosting',
+          name: 'Travel Booking Platform: AI Search, Messaging & Bookings',
           meta: ['Client Project, Sole Engineer', '2026 – Present'],
           bullets: [
             'Rebuilt a vector search RAG assistant as RAG v2: Claude Haiku only turns natural language into filters; structured search, code checks and grounded, templated replies do the rest. The old version showed a stay breaking a stated requirement in 83.6% of search turns, the new one none in any sealed held-out run. Over 1,000 deterministic checks.',
-            'Real-time guest–host messaging (Express, Socket.IO, MongoDB, Redis) that blocks phone numbers, emails and payment IDs, with privacy-safe online status; over 460 Jest test cases, plus a 226-case blocker corpus.',
-            'Only engineer on the booking API, site and admin since Sep 2026: race-safe bookings and payments, short stays, date prices and calendar sync, with 1,517 backend tests where there were none; hosting moved to ARM servers on free tiers, with failover; mobile QA gates with Detox and Maestro.',
+            'Real-time guest–host messaging (Express, Socket.IO, MongoDB, Redis) that blocks phone numbers, emails and payment IDs, with privacy-safe online status; over 460 Jest test cases, including a 226-case blocker corpus.',
+            'Only engineer on the booking API, site and admin since Sep 2026: race-safe bookings and payments, short stays, date prices and calendar sync, with over 1,500 backend tests where there were none; hosting moved to ARM servers on free tiers, with failover. Earlier (May 2026), mobile app QA gates with Detox and Maestro.',
           ],
         },
         {

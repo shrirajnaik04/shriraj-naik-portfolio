@@ -25,11 +25,6 @@ reason = "dev-only (Lighthouse CI file cleanup through rimraf); the flaw is in t
 
 # lodash: @lhci/cli > inquirer > lodash
 [[IgnoredVulns]]
-id = "GHSA-f23m-r3pf-42rh"
-ignoreUntil = 2027-01-31
-reason = "dev-only (Lighthouse CI interactive prompts); `lhci wizard` is never run"
-
-[[IgnoredVulns]]
 id = "GHSA-r5fr-rjxr-66jc"
 ignoreUntil = 2027-01-31
 reason = "dev-only (Lighthouse CI interactive prompts); `lhci wizard` is never run"
