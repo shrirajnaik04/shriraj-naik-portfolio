@@ -43,9 +43,19 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: 'AI',
-    items: ['LLM integration (Gemini, Groq, Together AI)', 'RAG', 'Vector search', 'MCP servers'],
+    items: [
+      'LLM integration (Claude, Gemini, Groq, Together AI)',
+      'RAG',
+      'LLM evaluation and release gates',
+      'Prompt caching',
+      'Vector search',
+      'MCP servers',
+    ],
   },
-  { name: 'Delivery', items: ['Git', 'GitHub Actions', 'Jenkins', 'Docker', 'Portainer', 'Vercel', 'Railway', 'Sentry'] },
+  {
+    name: 'Delivery',
+    items: ['Git', 'GitHub Actions', 'Jenkins', 'Docker', 'Portainer', 'Vercel', 'Railway', 'Oracle Cloud', 'Cloudflare R2', 'Caddy', 'Sentry'],
+  },
   {
     name: 'Practice',
     items: ['Test strategy and case design', 'Risk-based testing', 'Defect investigation', 'Release validation', 'Agile'],

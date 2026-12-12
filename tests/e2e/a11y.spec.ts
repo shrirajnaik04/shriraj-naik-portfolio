@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
-const ROUTES = ['/', '/work/gym-daddy', '/work/printsaathi', '/missing']
+const ROUTES = ['/', '/work/gym-daddy', '/work/travel-chat', '/work/printsaathi', '/missing']
 /** WCAG 2.0, 2.1 and 2.2, levels A and AA. */
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 

@@ -238,6 +238,10 @@ test.describe('selected work', () => {
   test('case-study links and the live site link', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('link', { name: 'Read the Gym Daddy case study' })).toHaveAttribute('href', '/work/gym-daddy')
+    await expect(page.getByRole('link', { name: 'Read the AI travel chat assistant case study' })).toHaveAttribute(
+      'href',
+      '/work/travel-chat',
+    )
     await expect(page.getByRole('link', { name: 'Read the PrintSaathi case study' })).toHaveAttribute(
       'href',
       '/work/printsaathi',

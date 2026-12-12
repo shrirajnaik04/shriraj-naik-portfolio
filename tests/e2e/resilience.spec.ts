@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { profile } from '../../content'
 
-const ROUTES = ['/', '/work/gym-daddy', '/work/printsaathi', '/missing']
+const ROUTES = ['/', '/work/gym-daddy', '/work/travel-chat', '/work/printsaathi', '/missing']
 
 test.describe('at 320px wide', () => {
   test.use({ viewport: { width: 320, height: 640 } })

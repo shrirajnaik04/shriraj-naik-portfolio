@@ -78,7 +78,7 @@ export const resume: Resume = {
         { label: 'Databases & Data Validation', text: 'MySQL, PostgreSQL, MongoDB, Redis, Supabase' },
         {
           label: 'AI-Enhanced QA',
-          text: 'Generative AI, Agentic AI, MCP Context Engineering, AI vision-based QA prototyping, RAG/SaaS chatbot validation',
+          text: 'Generative AI, Agentic AI, MCP Context Engineering, LLM evaluation with sealed held-out sets and release gates, AI vision-based QA prototyping, RAG/SaaS chatbot validation',
         },
         {
           label: 'Agentic Engineering',
@@ -116,11 +116,12 @@ export const resume: Resume = {
           ],
         },
         {
-          name: 'AI Travel Chat Assistant & Real-Time Messaging for a Travel Booking Platform',
-          meta: ['Client Project', '2026'],
+          name: 'Travel Booking Platform: AI Search Assistant, Messaging, Bookings & Hosting',
+          meta: ['Client Project, Sole Engineer', '2026 – Present'],
           bullets: [
-            'Streaming RAG chat widget (Shadow DOM embed, MongoDB Atlas Vector Search, Gemini 2.0 Flash with Groq and xAI fallback), covered by about 158 scripted checks; mobile QA gates with Detox and Maestro.',
-            'Real-time guest–host messaging service (Express, Socket.IO, MongoDB, Redis) that blocks phone numbers, emails and payment IDs; about 115 Jest tests on a real replica set, plus a 226-case corpus.',
+            'Rebuilt the AI search assistant (RAG v2) so AI only drafts filters (Claude Haiku) while code searches, checks every requirement and builds each reply; the old version showed a stay breaking a stated requirement in 83.6% of search turns, the new one none in any sealed held-out run. Over 1,000 deterministic checks.',
+            'Real-time guest–host messaging (Express, Socket.IO, MongoDB, Redis) that blocks phone numbers, emails and payment IDs, with privacy-safe online status; over 460 Jest test cases, plus a 226-case blocker corpus.',
+            'Only engineer on the booking API, site and admin since Sep 2026: race-safe bookings and payments, short stays, date prices and calendar sync, with 1,517 backend tests where there were none; hosting moved to ARM servers on free tiers, with failover; mobile QA gates with Detox and Maestro.',
           ],
         },
         {

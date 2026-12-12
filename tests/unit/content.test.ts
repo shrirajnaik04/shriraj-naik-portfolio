@@ -20,7 +20,7 @@ const published = filterPublished(projects)
 
 describe('projects', () => {
   test('10 projects in the inventory, with unique kebab-case slugs', () => {
-    expect(projects).toHaveLength(10)
+    expect(projects).toHaveLength(11)
     const slugs = projects.map((p) => p.slug)
     expect(new Set(slugs).size).toBe(slugs.length)
     for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
@@ -37,9 +37,9 @@ describe('projects', () => {
     expect([...all].sort()).toEqual(published.map((p) => p.slug).sort())
   })
 
-  test('case studies exist only for featured projects: Gym Daddy and PrintSaathi', () => {
+  test('case studies exist only for featured projects: Gym Daddy, the travel chat assistant and PrintSaathi', () => {
     const featured = new Set(FEATURED_ORDER)
-    expect(getCaseStudySlugs()).toEqual(['gym-daddy', 'printsaathi'])
+    expect(getCaseStudySlugs()).toEqual(['gym-daddy', 'travel-chat', 'printsaathi'])
     for (const slug of getCaseStudySlugs()) expect(featured.has(slug)).toBe(true)
   })
 

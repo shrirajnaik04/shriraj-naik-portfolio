@@ -4,7 +4,7 @@ import { SITE_URL } from '../../lib/site'
 
 const LABELS = ['Context', 'Constraints', 'Architecture', 'Decisions', 'Quality', 'Where it stands', 'Next']
 
-for (const slug of ['gym-daddy', 'printsaathi']) {
+for (const slug of ['gym-daddy', 'travel-chat', 'printsaathi']) {
   test(`${slug} renders the full case study`, async ({ page }) => {
     const project = getProject(slug)!
     const response = await page.goto(`/work/${slug}`)
@@ -34,7 +34,7 @@ for (const slug of ['gym-daddy', 'printsaathi']) {
 }
 
 test('non-case-study and unknown slugs are 404s', async ({ page }) => {
-  for (const path of ['/work/travel-chat', '/work/nope']) {
+  for (const path of ['/work/fintech-qa', '/work/nope']) {
     const response = await page.goto(path)
     expect(response?.status(), path).toBe(404)
   }

@@ -10,7 +10,8 @@ itself is backed by the code or a measurement.
 ## What's inside
 
 - **Pages:** the home page (work, approach, how I build with AI agents, experience, about, skills,
-  testimonials, contact) and two case studies, `/work/gym-daddy` and `/work/printsaathi`. All of them are static HTML.
+  testimonials, contact) and three case studies, `/work/gym-daddy`, `/work/travel-chat` and `/work/printsaathi`. All of
+  them are static HTML.
 - **Content:** typed data in `content/*.ts`. The pages, the resume PDF and the social image are all
   generated from it.
 - **One server endpoint:** `POST /api/contact`. It checks the content type, caps the body size,
