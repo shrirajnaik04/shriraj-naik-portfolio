@@ -24,7 +24,7 @@ export function PrintSaathiSchematic() {
       <Arrow id={ID} d="M108 208 V262" seq={2} />
       <Box x={28} y={268} w={384} h={52} label="Android print service" />
 
-      <Check x={10} y={396} text="Manifest checked on the built APK" seq={3} />
+      <Check x={10} y={396} text="Manifest checked on the built APK" />
     </Schematic>
   )
 }

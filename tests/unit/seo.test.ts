@@ -12,7 +12,12 @@ const disallowsAll = (r: MetadataRoute.Robots, bot: string) =>
 describe('sitemap and robots', () => {
   test('sitemap lists the canonical pages with a stable date', () => {
     const entries = sitemap()
-    expect(entries.map((e) => e.url)).toEqual([SITE_URL, `${SITE_URL}/work/gym-daddy`, `${SITE_URL}/work/printsaathi`])
+    expect(entries.map((e) => e.url)).toEqual([
+      SITE_URL,
+      `${SITE_URL}/work/gym-daddy`,
+      `${SITE_URL}/work/travel-chat`,
+      `${SITE_URL}/work/printsaathi`,
+    ])
     expect(new Set(entries.map((e) => String(e.lastModified)))).toEqual(new Set([CONTENT_UPDATED]))
   })
 

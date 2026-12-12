@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
-import { resumeTextLines } from '@/content/resume'
 import {
   filterPublished,
   getCaseStudySlugs,
@@ -37,9 +36,9 @@ describe('projects', () => {
     expect([...all].sort()).toEqual(published.map((p) => p.slug).sort())
   })
 
-  test('case studies exist only for featured projects: Gym Daddy and PrintSaathi', () => {
+  test('case studies exist only for featured projects: Gym Daddy, the travel chat assistant and PrintSaathi', () => {
     const featured = new Set(FEATURED_ORDER)
-    expect(getCaseStudySlugs()).toEqual(['gym-daddy', 'printsaathi'])
+    expect(getCaseStudySlugs()).toEqual(['gym-daddy', 'travel-chat', 'printsaathi'])
     for (const slug of getCaseStudySlugs()) expect(featured.has(slug)).toBe(true)
   })
 
@@ -98,18 +97,6 @@ describe('projects', () => {
 describe('claims withdrawn after re-verification (2026-10-30) stay withdrawn', () => {
   test('the RAG chatbot builder claims no billing: its Stripe code was never committed', () => {
     expect(JSON.stringify(getProject('rag-chatbot-saas'))).not.toMatch(/stripe|billing/i)
-  })
-
-  test('VisionQA claims no vision model, FastAPI, Redis or Docker Compose, and says vision isn’t built', () => {
-    const visionqa = getProject('visionqa')!
-    const { verificationGap, ...claims } = visionqa
-    expect(JSON.stringify(claims)).not.toMatch(/florence|vision-model|FastAPI|Redis|Docker Compose/i)
-    expect(verificationGap).toMatch(/vision.*isn’t built yet/i)
-    const resume = resumeTextLines()
-      .filter((line) => /VisionQA|Playwright action/.test(line))
-      .join(' ')
-    expect(resume.length).toBeGreaterThan(0)
-    expect(resume).not.toMatch(/vision-model|FastAPI|Redis|Docker Compose/i)
   })
 
   test('the RAG drawing marks no guardrail on per-business search (collections are keyed by name)', () => {

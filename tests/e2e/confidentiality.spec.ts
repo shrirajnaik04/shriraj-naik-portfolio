@@ -9,7 +9,7 @@ import { findConfidentialTerms, loadConfidentialTerms, loadResumeBannedTerms } f
  * runs once, in desktop Chromium.
  */
 const terms = loadConfidentialTerms()
-const ROUTES = ['/', '/work/gym-daddy', '/work/printsaathi', '/missing']
+const ROUTES = ['/', '/work/gym-daddy', '/work/travel-chat', '/work/printsaathi', '/missing']
 const FILES = ['/sitemap.xml', '/robots.txt', '/site.webmanifest']
 const STATUS_WORDS = ['live', 'in development', 'prototype', 'client work']
 const PHONE_DIGITS = '9764904641'

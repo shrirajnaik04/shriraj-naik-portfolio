@@ -21,7 +21,7 @@ describe('dependency policy', () => {
   })
 
   test('platform versions are pinned', () => {
-    expect(pkg.dependencies.next).toBe('16.4.3')
+    expect(pkg.dependencies.next).toBe('16.4.6')
     expect(pkg.dependencies.react).toBe('19.3.1')
     expect(pkg.dependencies['react-dom']).toBe('19.3.1')
     expect(pkg.devDependencies.typescript).toBe('5.9.3')

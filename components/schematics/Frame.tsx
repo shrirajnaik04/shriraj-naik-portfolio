@@ -7,13 +7,13 @@ import type { CSSProperties, ReactNode } from 'react'
  * the screen edges on phones, the smallest renders at 12+ px at 390 px and 11+ px at 360 px
  * (home.spec checks 390 px).
  *
- * Motion lives in globals.css. Scroll-linked: lines draw as a drawing enters and checks resolve after
- * the flow. Endless while on screen (MotionGate): a bead slides along each connector that has a
+ * Motion lives in globals.css. Scroll-linked: lines draw as a drawing enters; evidence lines stay
+ * solid. Endless while on screen (MotionGate): a bead slides along each connector that has a
  * `seq` (its place in the flow) and guardrail dashes march. Both animate transform only (GPU).
  */
 export const WIDTH = 440
 
-/** A drawing element's place in the flow, read by the scroll-linked motion as --seq. */
+/** A drawing element's place in the flow: --seq staggers the beads. */
 const flowOrder = (seq: number) => ({ '--seq': seq }) as CSSProperties
 
 export function Schematic({
@@ -235,10 +235,10 @@ export function Boundary({
   )
 }
 
-/** Verified evidence: a sage disc with a tick, and the claim beside it. `seq` resolves it after the flow. */
-export function Check({ x, y, text, seq = 0 }: { x: number; y: number; text: string; seq?: number }) {
+/** Verified evidence: a sage disc with a tick, and the claim beside it. */
+export function Check({ x, y, text }: { x: number; y: number; text: string }) {
   return (
-    <g style={flowOrder(seq)}>
+    <g>
       <circle className="sch-ok-disc" cx={x + 8} cy={y - 5} r={8} />
       <path className="sch-ok-tick" pathLength={1} d={`M${x + 4.5} ${y - 5} l2.4 2.4 l4.6 -5`} />
       <text className="sch-ok" x={x + 22} y={y}>

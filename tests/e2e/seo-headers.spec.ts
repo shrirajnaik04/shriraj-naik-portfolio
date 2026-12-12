@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { RESUME_PATH, SITE_URL } from '../../lib/site'
 import { themeSwitch } from './theme'
 
-const ROUTES = ['/', '/work/gym-daddy', '/work/printsaathi']
+const ROUTES = ['/', '/work/gym-daddy', '/work/travel-chat', '/work/printsaathi']
 
 test('security headers on every route, and no x-powered-by', async ({ request }) => {
   for (const path of [...ROUTES, '/sitemap.xml']) {
@@ -87,7 +87,7 @@ test('robots.txt and sitemap.xml serve', async ({ request }) => {
   expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`)
   expect(robots).toMatch(/User-Agent: GPTBot\n(User-Agent: [^\n]+\n)*Disallow: \/\n/)
   const sitemap = await (await request.get('/sitemap.xml')).text()
-  expect(sitemap.match(/<loc>/g)).toHaveLength(3)
+  expect(sitemap.match(/<loc>/g)).toHaveLength(4)
 })
 
 test('JSON-LD parses on every route and never includes a telephone', async ({ page }) => {

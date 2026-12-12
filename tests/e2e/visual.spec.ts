@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 /**
  * Screenshot baselines (project "visual", desktop Chromium). Baselines are platform-specific and
@@ -13,13 +13,26 @@ const OPTIONS = {
   maxDiffPixelRatio: 0.001,
 } as const
 
+/**
+ * The mono font is `display: optional` and not preloaded, so a first visit lays out in the fallback;
+ * a full-page capture resizes the viewport, re-lays out in the real font and can change line wraps
+ * mid-shot. Loading once with the font cached makes every capture start in its final layout.
+ */
+async function open(page: Page, path: string) {
+  await page.goto(path)
+  await page.evaluate(async () => {
+    await document.fonts.ready
+  })
+  await page.reload()
+}
+
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const width of WIDTHS) {
     test(`home at ${width}px in ${colorScheme}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
       if (colorScheme === 'dark') await page.addInitScript(() => localStorage.setItem('theme', 'dark'))
-      await page.goto('/')
+      await open(page, '/')
       await expect(page).toHaveScreenshot(`home-${width}-${colorScheme}.png`, {
         ...OPTIONS,
         mask: [page.locator('#home img')],
@@ -31,7 +44,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
     if (colorScheme === 'dark') await page.addInitScript(() => localStorage.setItem('theme', 'dark'))
-    await page.goto('/work/gym-daddy')
+    await open(page, '/work/gym-daddy')
     await expect(page).toHaveScreenshot(`gym-daddy-1280-${colorScheme}.png`, OPTIONS)
   })
 }
