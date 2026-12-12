@@ -866,48 +866,18 @@
       animation-range: entry 0% entry 220px;
     }
 
-    /* Drawings. As a drawing enters, its lines draw and, after the flow (--seq, set by the drawing),
-     * its evidence resolves. The endless beads and marching guardrails are time-based (see the
-     * motion block above). */
+    /* Drawings. As a drawing enters, its lines draw. The endless beads and marching guardrails are
+     * time-based (see the motion block above). Boxes, labels and evidence lines stay solid: per-element
+     * fades cost ~70 ms of load-time main thread on a throttled phone (measured 2026-10-30), and a
+     * scroll-linked fade left the evidence unreadable when a drawing first came into view. */
     :is(#projects, #agentic) .figure-plate {
       view-timeline: --figure block;
-    }
-    .spread,
-    .agentic-flow {
-      view-timeline: --flow block;
     }
     :is(#projects, #agentic) .figure-plate .sch-draw {
       stroke-dasharray: 1;
       animation: sch-draw linear both;
       animation-timeline: --figure;
       animation-range: entry 10% cover 30%;
-    }
-    /* Boxes and labels stay solid: per-element fades cost ~70 ms of load-time main thread on a
-     * throttled phone (measured 2026-10-30) for little effect. */
-    :is(#projects, #agentic) .figure-plate .sch-ok-disc {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: sch-pop linear both;
-    }
-    :is(#projects, #agentic) .figure-plate .sch-ok-tick {
-      stroke-dasharray: 1;
-      animation: sch-draw linear both;
-    }
-    :is(#projects, #agentic) .figure-plate .sch-ok {
-      animation: sch-fade linear both;
-    }
-    /* One step of the flow per --seq, after the lines are drawn and while the drawing is in view. */
-    :is(#projects, #agentic) .figure-plate :is(.sch-ok-disc, .sch-ok-tick, .sch-ok) {
-      animation-timeline: --figure;
-      animation-range: cover calc(24% + var(--seq, 0) * 4%) cover calc(32% + var(--seq, 0) * 4%);
-    }
-    @media (min-width: 64rem) {
-      /* Wide screens: the drawing is sticky beside the text, which would hold its own timeline still,
-       * so the flow follows the reading of the whole project instead. */
-      :is(#projects, #agentic) .figure-plate :is(.sch-ok-disc, .sch-ok-tick, .sch-ok) {
-        animation-timeline: --flow;
-        animation-range: cover calc(26% + var(--seq, 0) * 5%) cover calc(34% + var(--seq, 0) * 5%);
-      }
     }
 
     /* The experience line fills in ink as the roles are read. */
@@ -949,14 +919,6 @@
     stroke-dashoffset: 0;
   }
 }
-@keyframes sch-fade {
-  from {
-    opacity: 0.12;
-  }
-  to {
-    opacity: 1;
-  }
-}
 /* One dash period (7 + 6 = 13 units) per cycle, so the march loops seamlessly. */
 @keyframes sch-march-right {
   to {
@@ -992,16 +954,6 @@
   100% {
     opacity: 0;
     transform: translate(var(--bx), var(--by));
-  }
-}
-@keyframes sch-pop {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 @keyframes timeline-fill {

@@ -41,7 +41,7 @@ export function FintechQaSchematic() {
       <Box x={120} y={386} w={200} h={40} label="Release" />
       <Note x={220} y={456} text="suites run on Jenkins, Docker" anchor="middle" />
       <Note x={220} y={478} text="results reported in OpenSearch" anchor="middle" />
-      <Check x={10} y={514} text="Defects found earlier, across releases" seq={3} />
+      <Check x={10} y={514} text="Defects found earlier, across releases" />
     </Schematic>
   )
 }

@@ -32,7 +32,7 @@ export function AgentLoopSchematic() {
       <Box x={120} y={434} w={200} h={48} label="Human review" sub="I sign off" />
       <Arrow id={ID} d="M220 482 V508" seq={5} />
       <Box x={120} y={512} w={200} h={40} label="Ship" />
-      <Check x={10} y={590} text="Ships only when every check passes" seq={6} />
+      <Check x={10} y={590} text="Ships only when every check passes" />
     </Schematic>
   )
 }

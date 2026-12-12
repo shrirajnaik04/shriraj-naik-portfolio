@@ -35,8 +35,8 @@ export function TravelChatSchematic() {
       </text>
       <Box x={10} y={366} w={180} h={60} label="Reply and cards" sub="fixed sentences" />
 
-      <Check x={10} y={472} text="0 requirement violations (old: 83.6 %)" seq={3} />
-      <Check x={10} y={504} text="Over 1,000 deterministic checks" seq={4} />
+      <Check x={10} y={472} text="0 requirement violations (old: 83.6 %)" />
+      <Check x={10} y={504} text="Over 1,000 deterministic checks" />
     </Schematic>
   )
 }

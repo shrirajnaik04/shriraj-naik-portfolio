@@ -186,7 +186,7 @@ test.describe('selected work', () => {
     expect(await spread.locator('[data-gap]').textContent()).not.toContain('✓')
   })
 
-  test('drawings: lines draw and checks resolve with the scroll; beads and guardrails loop on screen', async ({ page }) => {
+  test('drawings: lines draw with the scroll, evidence stays readable, beads and guardrails loop on screen', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto('/')
     const drawingAnimations = () =>
@@ -216,8 +216,14 @@ test.describe('selected work', () => {
     const finite = all.filter((a) => a.iterations !== Infinity)
     expect(finite.filter((a) => a.iterations !== 1)).toEqual([])
     if (await page.evaluate(() => CSS.supports('animation-timeline: view()'))) {
-      expect(new Set(finite.map((a) => a.name))).toEqual(new Set(['sch-draw', 'sch-fade', 'sch-pop']))
+      expect(new Set(finite.map((a) => a.name))).toEqual(new Set(['sch-draw']))
       expect(finite.filter((a) => a.timeline !== 'ViewTimeline')).toEqual([])
+    }
+    // The evidence lines are readable as soon as their drawing is on screen, never faded in by scroll.
+    for (const drawing of ['article:has(#project-travel-messaging)', '#agentic']) {
+      const lines = page.locator(`${drawing} .sch-ok`)
+      await lines.first().scrollIntoViewIfNeeded()
+      expect(new Set(await lines.evaluateAll((all) => all.map((l) => getComputedStyle(l).opacity)))).toEqual(new Set(['1']))
     }
   })
 

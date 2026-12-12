@@ -30,7 +30,7 @@ export function GymDaddySchematic() {
       <GuardLine id={ID} x1={220} y1={254} x2={220} y2={330} />
       <Note x={220} y={352} text="Supabase Postgres" anchor="middle" />
 
-      <Check x={10} y={404} text="RLS and RBAC tests pin the boundary" seq={2} />
+      <Check x={10} y={404} text="RLS and RBAC tests pin the boundary" />
     </Schematic>
   )
 }

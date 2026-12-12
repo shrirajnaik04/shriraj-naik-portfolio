@@ -28,8 +28,8 @@ export function TravelMessagingSchematic() {
       <Note x={330} y={252} text="unread counts" anchor="end" />
       <Box x={250} y={280} w={180} h={48} label="Redis cache" quiet />
 
-      <Check x={10} y={360} text="Over 460 Jest test cases" seq={4} />
-      <Check x={10} y={392} text="226-case contact-blocker corpus" seq={5} />
+      <Check x={10} y={360} text="Over 460 Jest test cases" />
+      <Check x={10} y={392} text="226-case contact-blocker corpus" />
     </Schematic>
   )
 }
